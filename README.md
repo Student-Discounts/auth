@@ -136,3 +136,12 @@ openssl pkey -in jwt-private.pem -pubout -out jwt-public.pem
 - `GET /internal/v1/users/{id}/authz` для проверки актуальных прав из других сервисов (условие C-7): сначала нужно договориться, как сервисы аутентифицируются друг перед другом.
 - Подтверждение email и восстановление пароля.
 - Периодическая очистка истёкших и отозванных сессий.
+
+## Проверка статуса студента (FR-009)
+
+GET /api/v1/me/student-status требует Bearer JWT. Без провайдера возвращает {"status":"UNKNOWN"}.
+SD_AUTH_STUDENT_STATUS_URL задаёт базовый HTTPS-адрес адаптера провайдера. Сервис запрашивает
+GET /students/{subject}/status, где subject — UUID из проверенного токена, и ожидает JSON
+с тем же subject и полем status (VERIFIED, NOT_VERIFIED или UNKNOWN). Пароль, email и JWT
+пользователя провайдеру не передаются. При ошибке провайдера или несовпадении UUID возвращается
+503 student_status_unavailable. Результат проверки сам по себе не назначает роли.

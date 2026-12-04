@@ -18,8 +18,11 @@ public class MeController {
 
     private final UserRepository users;
 
-    public MeController(UserRepository users) {
+    private final StudentStatusAdapter studentStatus;
+
+    public MeController(UserRepository users, StudentStatusAdapter studentStatus) {
         this.users = users;
+        this.studentStatus = studentStatus;
     }
 
     @GetMapping
@@ -28,5 +31,11 @@ public class MeController {
         return users.findById(TokenClaims.userId(jwt))
                 .map(UserResponse::from)
                 .orElseThrow(() -> new ApiException(ErrorCode.USER_NOT_FOUND));
+    }
+
+    @GetMapping("/student-status")
+    @Operation(summary = "Проверить свой статус студента")
+    public StudentStatusAdapter.Result studentStatus(@AuthenticationPrincipal Jwt jwt) {
+        return studentStatus.lookup(TokenClaims.userId(jwt));
     }
 }
