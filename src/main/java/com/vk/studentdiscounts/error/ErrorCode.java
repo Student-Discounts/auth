@@ -8,6 +8,7 @@ import java.util.Locale;
  * Ошибки API. Клиент ориентируется на поле {@code code} в ответе, а не на текст {@code detail}.
  */
 public enum ErrorCode {
+    STUDENT_STATUS_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE, "Сервис проверки статуса студента недоступен"),
     UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "Нужен действующий access-токен"),
     ACCESS_DENIED(HttpStatus.FORBIDDEN, "Недостаточно прав для этого действия"),
     EMAIL_ALREADY_REGISTERED(HttpStatus.CONFLICT, "Пользователь с таким email уже зарегистрирован"),
