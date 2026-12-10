@@ -96,6 +96,18 @@ class AuthApiIntegrationTest extends ApiIntegrationTest {
     }
 
     @Test
+    void actuatorIsNotExposedEvenToAnAuthenticatedUser() throws Exception {
+        mvc.perform(get("/actuator/health")).andExpect(status().isUnauthorized());
+
+        registerUser(ANNA);
+        String authorization = bearer(loginUser(ANNA));
+        mvc.perform(get("/actuator").header(AUTHORIZATION, authorization))
+                .andExpect(status().isNotFound());
+        mvc.perform(get("/actuator/health").header(AUTHORIZATION, authorization))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
     void refreshRotatesTokenAndReuseOfOldTokenRevokesSession() throws Exception {
         registerUser(ANNA);
         Tokens first = loginUser(ANNA);
