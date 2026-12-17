@@ -9,6 +9,9 @@ import java.util.Locale;
  */
 public enum ErrorCode {
     STUDENT_STATUS_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE, "Сервис проверки статуса студента недоступен"),
+    ORGANIZATION_UNKNOWN(HttpStatus.NOT_FOUND, "Организация не найдена"),
+    MEMBERSHIP_NOT_FOUND(HttpStatus.NOT_FOUND, "Заявка на представительство не найдена"),
+    MEMBERSHIP_CONFLICT(HttpStatus.CONFLICT, "Активная связь уже существует или заявка рассмотрена"),
     UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "Нужен действующий access-токен"),
     ACCESS_DENIED(HttpStatus.FORBIDDEN, "Недостаточно прав для этого действия"),
     EMAIL_ALREADY_REGISTERED(HttpStatus.CONFLICT, "Пользователь с таким email уже зарегистрирован"),

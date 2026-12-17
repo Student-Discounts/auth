@@ -23,6 +23,15 @@ class AuthApiIntegrationTest extends ApiIntegrationTest {
     private static final String BORIS = "boris@example.com";
 
     @Test
+    void rejectsCookieOnlyLogoutWithoutCreatingASession() throws Exception {
+        mvc.perform(post("/api/v1/auth/logout"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.cookie()
+                        .httpOnly("XSRF-TOKEN", true))
+                .andExpect(result -> org.junit.jupiter.api.Assertions.assertNull(result.getRequest().getSession(false)));
+    }
+
+    @Test
     void registerCreatesStudentAndStoresOnlyPasswordHash() throws Exception {
         register(ANNA, PASSWORD)
                 .andExpect(status().isCreated())
